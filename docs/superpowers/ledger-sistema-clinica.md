@@ -22,4 +22,5 @@
 - Correção pós-geração direto no XML (sem usar a prévia): Figura 14 reduzida para 21,0 × 13,79 cm; as 12 quebras `w:br type="page"` em parágrafo vazio viraram `pageBreakBefore` no parágrafo seguinte; os dois URLs do GitHub viraram hyperlinks externos; o sumário virou campo TOC atualizável (`updateFields`) com TOC1/TOC2 em negrito e tabulação pontilhada.
 - Verificação: 16 imagens, nenhuma acima de 24,7 cm; zero quebras vazias; todas as partes XML bem formadas; DOCX carregado por python-docx (233 parágrafos, 16 shapes, 2 relações de hyperlink).
 - A prévia PDF em docs/ foi gerada pelo renderizador antigo e está obsoleta; não usar para conferir paginação. Para o link do vídeo, usar `replace.py` no DOCX corrigido; não regenerar pelo gerador até reajustar a skill.
+- Pendência técnica da skill: `preview.py` ignora a altura das imagens e desenha o timbre sobre o conteúdo; `unifacema_docx.py` quebra página com parágrafo vazio, não limita figura à área útil, não transforma URL em hyperlink e gera sumário estático.
 - Entrega: DOCX copiado para ~/Downloads/RELATORIO_TDE_CLINICA_VETERINARIA.docx (sha256 1d85b1ef…).
