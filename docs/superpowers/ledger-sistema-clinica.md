@@ -1,0 +1,21 @@
+# Ledger — plano: docs/superpowers/plans/2026-11-29-sistema-clinica.md
+
+- Pre-flight: sem git no projeto; commits serão pulados.
+- Ruling: UI sem testes unitários React (não há jsdom/testing-library instalados e o prazo é curto); verificação por `pnpm typecheck`, `pnpm build`, `pnpm test`, smoke HTTP e Playwright MCP. Custo se errado: regressão visual não coberta por teste automatizado.
+- Ruling: direção visual ajustada de creme/serifa/terracota para papel frio, grade de prontuário, grotesca e pine, para não cair no padrão genérico. Custo se errado: menos “editorial”, mais clínico.
+- Task 1: concluída (shell, tokens, componentes, useApi, ícones; 1440/390).
+- Task 2: concluída (dashboard com indicadores, agenda do dia, últimos atendimentos, estoque baixo, pagamentos pendentes).
+- Task 3: concluída (agenda por veterinário, data BR, criação/edição/cancelamento, 409). Bug corrigido: cancelamento usava POST e a rota é PUT.
+- Ruling: datas do calendário ficam em UTC (pool `timezone: "Z"`); converter deslocaria a agenda em 3 h.
+- Task 4: concluída (tutores e animais: lista, ficha, CRUD, 409 de dependência; fichas em cards no mobile via `.table-cards`).
+- Ruling: tabelas viram fichas com `data-label` abaixo de 720 px em vez de rolagem horizontal.
+- Task 5: concluída (lista, detalhe e formulário de atendimento; transação com prontuário, prescrições, insumos, baixa de estoque e cobrança pendente; 409 de estoque preserva o formulário; QA 1440/390).
+- Task 6: concluída (estoque: 3 indicadores, tabela com saldo, entrada/saída com saldo previsto e histórico; 409 de saída validado; QA 1440/390).
+- Task 7: concluída (pagamentos: indicadores, filtros, cobrança com `idempotencyKey` visível, recebimento em modal e 409 que recarrega; QA 1440/390).
+- Task 8: concluída (cadastros em abas com tabela, formulário, exclusão confirmada e 409 de dependência; `/desenvolvedor` com recursos, docs e convenções; smoke de todas as rotas em `scripts/smoke-ui.mjs`).
+- Ruling: `/desenvolvedor` reutiliza a API real (`/api/catalogo`, `/api/health`, Scalar em `/api/docs`) em vez de duplicar contagens ou documentação na página.
+- Task 9: concluída (relatório reescrito para o recorte com interface: nova seção 3.2 e Figuras 4–9; antigas 3.2–3.6 renumeradas; Figuras 10–18 no apêndice; Figura 2 refeita; DOCX de 37 páginas com sumário preenchido; prévia conferida página a página).
+- Ruling: Figura 1 ocupa página própria (p. 9) porque o diagrama é largo; o espaço restante na p. 8 é esperado, não é falha de paginação.
+- Autores confirmados: Felipe Gabriel Serejo de Andrade, Octávio Augusto Pereira da Silva e Richard Brendo de Sousa Freitas (capa, folha de rosto e Quadro 5).
+- Pendência: apenas o link do videocast (placeholder na seção 3.7); regerar o DOCX depois.
+- Entrega: DOCX copiado para ~/Downloads/RELATORIO_TDE_CLINICA_VETERINARIA.docx (sha256 cd20544a…).

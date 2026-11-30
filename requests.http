@@ -1,0 +1,139 @@
+@host = http://localhost:3000
+
+### Saúde da API e conexão com o MySQL
+GET {{host}}/api/health
+
+### Resumo: quantidade de registros por entidade
+GET {{host}}/api/catalogo
+
+### Tutores (com animais)
+GET {{host}}/api/tutores
+
+### Cria um tutor
+POST {{host}}/api/tutores
+Content-Type: application/json
+
+{
+  "nome": "Maria Souza",
+  "cpf": "333.333.333-33",
+  "telefone": "(99) 99999-0003",
+  "email": "maria.souza@exemplo.com",
+  "endereco": "Rua das Flores, 10 - Caxias/MA"
+}
+
+### Cria um agendamento (ajuste as datas). Repetir com horário sobreposto => 409
+POST {{host}}/api/agendamentos
+Content-Type: application/json
+
+{
+  "inicio": "2026-12-01T09:00:00.000Z",
+  "fim": "2026-12-01T09:30:00.000Z",
+  "animalId": 1,
+  "veterinarioId": 1
+}
+
+### Mesmo veterinário, horário sobreposto => 409 Conflict
+POST {{host}}/api/agendamentos
+Content-Type: application/json
+
+{
+  "inicio": "2026-12-01T09:15:00.000Z",
+  "fim": "2026-12-01T09:45:00.000Z",
+  "animalId": 2,
+  "veterinarioId": 1
+}
+
+### Reagendamento: atualiza o status do agendamento => 204
+PUT {{host}}/api/agendamentos/1
+Content-Type: application/json
+
+{
+  "status": "Confirmado"
+}
+
+### Cancela o agendamento
+PUT {{host}}/api/agendamentos/1/cancelar
+
+### Produtos
+GET {{host}}/api/produtos
+
+### Atualiza o preço => 200
+PUT {{host}}/api/produtos/1
+Content-Type: application/json
+
+{
+  "preco": 12.90
+}
+
+### Entrada de estoque
+POST {{host}}/api/produtos/1/entrada
+Content-Type: application/json
+
+{ "quantidade": 10, "observacao": "Compra do fornecedor" }
+
+### Baixa de estoque (saldo suficiente) => 201
+POST {{host}}/api/produtos/1/saida
+Content-Type: application/json
+
+{ "quantidade": 2, "observacao": "Uso interno" }
+
+### Baixa maior que o saldo => 409 Conflict (estoque nunca fica negativo)
+POST {{host}}/api/produtos/1/saida
+Content-Type: application/json
+
+{ "quantidade": 99999, "observacao": "Teste de saldo insuficiente" }
+
+### Atendimento completo em UMA transação => 201
+POST {{host}}/api/consultas/atendimento
+Content-Type: application/json
+
+{
+  "animalId": 1,
+  "veterinarioId": 1,
+  "sintomas": "Febre e apatia",
+  "diagnostico": "Infecção leve",
+  "tratamento": "Antibiótico por 7 dias",
+  "observacoesProntuario": "Retorno em 7 dias.",
+  "valorCobrado": 150.00,
+  "formaPagamento": "Pix",
+  "prescricoes": [
+    { "medicamentoId": 2, "posologia": "1 comprimido a cada 12 h", "quantidade": 14 }
+  ],
+  "insumos": [
+    { "produtoId": 1, "quantidade": 2 }
+  ]
+}
+
+### Atendimento com insumo sem saldo => 409 e NADA é gravado (rollback)
+POST {{host}}/api/consultas/atendimento
+Content-Type: application/json
+
+{
+  "animalId": 1,
+  "veterinarioId": 1,
+  "observacoesProntuario": "Teste de rollback",
+  "valorCobrado": 50.00,
+  "formaPagamento": "Dinheiro",
+  "insumos": [
+    { "produtoId": 1, "quantidade": 99999 }
+  ]
+}
+
+### Histórico de movimentações de estoque
+GET {{host}}/api/movimentacoes-estoque
+
+### Pagamentos
+GET {{host}}/api/pagamentos
+
+### Cria uma cobrança pendente
+POST {{host}}/api/pagamentos
+Content-Type: application/json
+
+{
+  "valor": 150.00,
+  "formaPagamento": "Pix",
+  "consultaId": 1
+}
+
+### Confirma pagamento (a segunda chamada devolve 409)
+PUT {{host}}/api/pagamentos/1/pagar
