@@ -4,7 +4,7 @@ TDE da UC **Programação em Banco de Dados** (UniFacema, 3º período de Análi
 
 Sistema web de gestão para clínica veterinária em **Next.js 16 + TypeScript + MySQL 8.4**, com **SQL puro e mysql2**, mantendo as 14 entidades, a migração versionada e as transações.
 
-**Autores:** Felipe Gabriel Serejo de Andrade e Richard Brendo.
+**Autores:** Felipe Gabriel Serejo de Andrade, Octávio Augusto Pereira da Silva e Richard Brendo de Sousa Freitas.
 
 ## Stack
 
