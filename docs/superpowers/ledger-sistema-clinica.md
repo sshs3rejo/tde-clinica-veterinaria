@@ -20,7 +20,8 @@
 - Pendência: apenas o link do videocast (placeholder na seção 3.7); regerar o DOCX depois.
 - Repositório público: https://github.com/sshs3rejo/tde-clinica-veterinaria (commit 18b5b7f); link incluído na seção 3.1 e no Apêndice B do relatório.
 - Correção pós-geração direto no XML (sem usar a prévia): Figura 14 reduzida para 21,0 × 13,79 cm; as 12 quebras `w:br type="page"` em parágrafo vazio viraram `pageBreakBefore` no parágrafo seguinte; os dois URLs do GitHub viraram hyperlinks externos; o sumário virou campo TOC atualizável (`updateFields`) com TOC1/TOC2 em negrito e tabulação pontilhada.
-- Verificação: 16 imagens, nenhuma acima de 24,7 cm; zero quebras vazias; todas as partes XML bem formadas; DOCX carregado por python-docx (233 parágrafos, 16 shapes, 2 relações de hyperlink).
+- Figura 2 refeita em 2520×2110 px: a PNG original estava cortada à direita e embaixo (o container Next.js e o MySQL não apareciam). Novo diagrama em três camadas (navegador, Next.js com interface/API/src/lib, MySQL 8.4), exibido em 15,5 × 12,98 cm; `word/media/img101.png` e os dois `wp:extent`/`a:ext` do `rId101` foram trocados.
+- Verificação: 16 imagens, nenhuma acima de 24,7 cm; zero quebras vazias; todas as partes XML bem formadas; DOCX carregado por python-docx (233 parágrafos, 16 shapes, 2 relações de hyperlink); imagem embutida idêntica à `figuras/figura2-arquitetura.png`.
 - A prévia PDF em docs/ foi gerada pelo renderizador antigo e está obsoleta; não usar para conferir paginação. Para o link do vídeo, usar `replace.py` no DOCX corrigido; não regenerar pelo gerador até reajustar a skill.
 - Pendência técnica da skill: `preview.py` ignora a altura das imagens e desenha o timbre sobre o conteúdo; `unifacema_docx.py` quebra página com parágrafo vazio, não limita figura à área útil, não transforma URL em hyperlink e gera sumário estático.
-- Entrega: DOCX copiado para ~/Downloads/RELATORIO_TDE_CLINICA_VETERINARIA.docx (sha256 1d85b1ef…).
+- Entrega: DOCX copiado para ~/Downloads/RELATORIO_TDE_CLINICA_VETERINARIA.docx (sha256 9b8081ba…).
