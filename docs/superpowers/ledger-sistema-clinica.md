@@ -18,4 +18,5 @@
 - Ruling: Figura 1 ocupa página própria (p. 9) porque o diagrama é largo; o espaço restante na p. 8 é esperado, não é falha de paginação.
 - Autores confirmados: Felipe Gabriel Serejo de Andrade, Octávio Augusto Pereira da Silva e Richard Brendo de Sousa Freitas (capa, folha de rosto e Quadro 5).
 - Pendência: apenas o link do videocast (placeholder na seção 3.7); regerar o DOCX depois.
-- Entrega: DOCX copiado para ~/Downloads/RELATORIO_TDE_CLINICA_VETERINARIA.docx (sha256 cd20544a…).
+- Repositório público: https://github.com/sshs3rejo/tde-clinica-veterinaria (commit 18b5b7f); link incluído na seção 3.1 e no Apêndice B do relatório.
+- Entrega: DOCX copiado para ~/Downloads/RELATORIO_TDE_CLINICA_VETERINARIA.docx (sha256 00fee1fe…).
